@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licensed Domain Access | App Generator System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: registry document. Navy hero with a license certificate, ruled porcelain sections with a left heading column. */
+:root{
+  color-scheme:light;
+  --ink:#0d1b2a;
+  --ink-2:#132539;
+  --paper:#f3f5f6;
+  --white:#fff;
+  --text-soft:#4d5b69;
+  --line:#d5dbe0;
+  --brass:#b8935a;
+  --brass-deep:#7d5f2e;
+  --brass-light:#dcc59b;
+  --on-ink:#eef1f4;
+  --on-ink-soft:#a9b6c4;
+  --line-ink:#ffffff1f;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --wrap:1140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:300;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,3.6vw,2.8rem);letter-spacing:-.015em}
+h3{font-size:1.4rem;font-weight:400;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.label{font:500 .72rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--brass-light);color:var(--ink);font:600 .95rem var(--body);text-decoration:none;border:0;border-radius:2px;padding:16px 28px;cursor:pointer;transition:background .2s}
+.btn:hover{background:#ead9b7}
+.btn svg{width:16px;height:16px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* Hero */
+.hero{background:var(--ink);color:var(--on-ink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-ink) 1px,transparent 1px),linear-gradient(90deg,var(--line-ink) 1px,transparent 1px);background-size:72px 72px;opacity:.35;mask-image:radial-gradient(ellipse 70% 80% at 80% 30%,#000,transparent);-webkit-mask-image:radial-gradient(ellipse 70% 80% at 80% 30%,#000,transparent)}
+.hero>*{position:relative}
+header{border-bottom:1px solid var(--line-ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.95rem}
+.brand svg{width:28px;height:28px;color:var(--brass-light);flex:none}
+nav{display:flex;align-items:center;gap:32px;font-size:.9rem;color:var(--on-ink-soft)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--on-ink)}
+nav .nav-cta{color:var(--on-ink);border:1px solid var(--brass);padding:9px 18px;border-radius:2px}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:72px;align-items:center;padding-top:96px;padding-bottom:104px}
+h1{font-size:clamp(2.6rem,5.2vw,4.3rem);letter-spacing:-.025em;line-height:1.04;margin-bottom:28px}
+.sub{font-size:1.18rem;line-height:1.6;color:var(--on-ink);max-width:54ch}
+.support{margin:20px 0 40px;color:var(--on-ink-soft);max-width:54ch;font-size:.98rem;border-left:1px solid var(--brass);padding-left:18px}
+
+/* Certificate */
+.cert{background:linear-gradient(160deg,var(--ink-2),#0f2031);border:1px solid #dcc59b55;padding:8px;box-shadow:0 40px 80px -30px #000a;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.cert-in{border:1px solid #dcc59b33;padding:30px 30px 26px}
+.cert-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:30px}
+.cert-top .label{color:var(--brass-light)}
+.cert-title{font:italic 300 1.9rem/1.15 var(--display);margin-top:8px}
+.seal{width:64px;height:64px;color:var(--brass-light);flex:none}
+.cert dl{font:400 .8rem/1.4 var(--mono)}
+.cert dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line-ink)}
+.cert dt{color:var(--on-ink-soft)}
+.cert dd{text-align:right}
+.status{color:var(--brass-light)}
+.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brass-light);margin-right:8px}
+.cert-note{font:400 .68rem var(--mono);color:var(--on-ink-soft);margin-top:18px;text-align:center;letter-spacing:.08em;text-transform:uppercase}
+@keyframes rise{from{transform:translateY(24px)}to{transform:none}}
+
+/* Sections */
+section{padding:112px 0}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}
+.split>div:first-child .label{color:var(--brass-deep);display:block;margin-bottom:18px}
+.prose p{color:var(--text-soft);max-width:62ch}
+.prose p+p{margin-top:18px}
+.prose p.lead{font:300 1.55rem/1.45 var(--display);color:var(--ink);margin-bottom:26px}
+
+.why{background:var(--white);border-block:1px solid var(--line)}
+.intro{color:var(--text-soft);margin-top:20px}
+.reasons{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.reason{padding:30px 28px 34px 0;border-bottom:1px solid var(--line)}
+.reason:nth-child(even){padding-left:28px;padding-right:0;border-left:1px solid var(--line)}
+.reason svg{width:30px;height:30px;color:var(--brass-deep);margin-bottom:22px}
+.reason h3{margin-bottom:10px}
+.reason p{color:var(--text-soft);font-size:.95rem}
+.callout{grid-column:2;margin-top:36px;background:var(--ink);color:var(--on-ink);padding:24px 28px;font:300 1.25rem/1.45 var(--display);border-left:3px solid var(--brass)}
+
+/* Process */
+.head{max-width:680px;margin-bottom:64px}
+.head .label{color:var(--brass-deep);display:block;margin-bottom:18px}
+.head p{color:var(--text-soft);margin-top:18px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.steps li{position:relative;padding:36px 28px 0 0}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;background:var(--paper);border:1px solid var(--brass-deep);transform:rotate(45deg)}
+.steps .n{font:300 3.2rem/1 var(--display);color:var(--brass-deep);display:block;margin-bottom:18px}
+.steps h3{margin-bottom:10px}
+.steps p{color:var(--text-soft);font-size:.95rem}
+.timing{margin-top:56px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px;border:1px solid var(--line);background:var(--white);padding:24px 30px}
+.timing strong{font:300 2rem var(--display);white-space:nowrap}
+.timing p{color:var(--text-soft);font-size:.95rem;flex:1;min-width:240px}
+
+/* Receives */
+.receive{background:var(--ink);color:var(--on-ink)}
+.receive .label{color:var(--brass-light)!important}
+.receive .intro{color:var(--on-ink-soft)}
+.items{list-style:none;border-top:1px solid var(--line-ink)}
+.items li{display:flex;gap:22px;align-items:flex-start;padding:28px 0;border-bottom:1px solid var(--line-ink);font:300 1.4rem/1.4 var(--display)}
+.items svg{width:22px;height:22px;color:var(--brass-light);flex:none;margin-top:5px}
+.fine{margin-top:28px;font-size:.9rem;color:var(--on-ink-soft);max-width:58ch}
+
+/* Form */
+.apply .split{align-items:start}
+.notice{margin-top:28px;border-top:1px solid var(--line);padding-top:20px;font-size:.92rem;color:var(--text-soft)}
+form{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--brass);padding:44px;box-shadow:0 30px 60px -40px #0d1b2a55}
+form h3{font-size:1.8rem;font-weight:300;margin-bottom:28px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.full{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:8px}
+input,textarea{width:100%;font:400 1rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:14px 16px}
+input:focus,textarea:focus{background:var(--white);border-color:var(--ink);outline:2px solid #b8935a66;outline-offset:0}
+textarea{min-height:130px;resize:vertical}
+form .btn{width:100%;margin-top:28px;background:var(--ink);color:var(--white);padding:18px}
+form .btn:hover{background:#1d3550}
+.form-note{font-size:.85rem;color:var(--text-soft);margin-top:16px;text-align:center}
+.sent{display:none;margin-top:16px;border:1px solid var(--brass);background:#b8935a14;padding:14px 16px;font-size:.9rem}
+.sent.on{display:block}
+
+/* FAQ */
+.faq{background:var(--white);border-top:1px solid var(--line)}
+.qa{border-top:1px solid var(--ink)}
+.qa article{padding:28px 0;border-bottom:1px solid var(--line)}
+.qa h3{font-size:1.3rem;margin-bottom:10px}
+.qa p{color:var(--text-soft);font-size:.96rem;max-width:62ch}
+
+footer{background:var(--ink);color:var(--on-ink-soft);padding:56px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
+footer .brand{color:var(--on-ink)}
+footer p{max-width:56ch;font-size:.85rem}
+
+@media (max-width:960px){
+  nav a:not(.nav-cta){display:none}
+  .hero-grid,.split{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hero-grid{padding-top:64px;padding-bottom:72px}
+  .cert{max-width:460px}
+  .callout{grid-column:1;margin-top:0}
+  .steps{grid-template-columns:1fr 1fr;row-gap:48px}
+  section{padding:80px 0}
+}
+@media (max-width:600px){
+  .wrap{padding-inline:20px}
+  .brand span{font-size:.85rem;line-height:1.3}
+  nav .nav-cta{padding:8px 14px}
+  .reasons,.fields,.steps{grid-template-columns:minmax(0,1fr)}
+  .reason,.reason:nth-child(even){padding:28px 0;border-left:0}
+  .steps{border-top:0;row-gap:0}
+  .steps li{border-top:1px solid var(--line);padding:32px 0}
+  form{padding:28px 20px}
+  .hero .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2 26 14 14 26 2 14Z"/><path d="M14 8 20 14 14 20 8 14Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></symbol>
+  <symbol id="check" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11.5 8.5 17 19 5.5"/></symbol>
+</svg>
+
+<div class="hero">
+  <header>
+    <div class="wrap">
+      <div class="brand"><svg><use href="#mark"/></svg><span>App Generator System</span></div>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#apply">Apply</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Licensed Domain Access for the App Generator System</h1>
+      <p class="sub">A verified and controlled environment required to activate and operate the proprietary App Generator System. Access is provided exclusively through approved partners.</p>
+      <p class="support">The system is designed to function only within licensed domains that meet specific technical and data-access requirements.</p>
+      <a class="btn" href="#apply">Apply as Brazil Partner <svg><use href="#arrow"/></svg></a>
+    </div>
+
+    <aside class="cert" aria-label="Illustration of a domain license">
+      <div class="cert-in">
+        <div class="cert-top">
+          <div>
+            <span class="label">App Generator System</span>
+            <p class="cert-title">Domain license</p>
+          </div>
+          <svg class="seal" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="25" stroke-dasharray="1.5 3.5"/>
+            <path d="M32 17 47 32 32 47 17 32Z"/><path d="m25 32 5 5 9-10" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <dl>
+          <div><dt>Domain</dt><dd>your-domain.example</dd></div>
+          <div><dt>Region</dt><dd>Brazil</dd></div>
+          <div><dt>Environment</dt><dd>Isolated</dd></div>
+          <div><dt>Review window</dt><dd>48–72 hours</dd></div>
+          <div><dt>Status</dt><dd class="status">Pending review</dd></div>
+        </dl>
+        <p class="cert-note">Illustrative example</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<main>
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <span class="label">The platform</span>
+        <h2>About the App Generator System</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">The App Generator System is a proprietary software platform developed to create, structure, and manage applications inside a restricted technical environment.</p>
+        <p>Unlike general-purpose tools, the system depends on a controlled domain to operate correctly. This domain acts as the authorized environment that allows the platform to communicate with external data sources, maintain operational stability, and function according to its architecture.</p>
+        <p>The system is not publicly distributed. Activation is only possible through a licensed domain issued after a verified partnership process.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap split">
+      <div>
+        <span class="label">Requirements</span>
+        <h2>Why a Licensed Domain is Required</h2>
+        <p class="intro">The App Generator System was built with specific technical constraints. A licensed domain is necessary for the following reasons:</p>
+      </div>
+      <div class="reasons">
+        <div class="reason">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10" cy="15" r="6"/><path d="M16 15h12M23 15v6M27 15v4"/></svg>
+          <h3>Controlled access to data sources</h3>
+          <p>The system requires a verified domain to establish stable and authorized connections with global data sources.</p>
+        </div>
+        <div class="reason">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 16h6l4-10 6 18 4-8h6"/></svg>
+          <h3>Operational consistency</h3>
+          <p>Licensed domains are pre-configured to support the system’s architecture, reducing the risk of interruptions or technical restrictions.</p>
+        </div>
+        <div class="reason">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 3 26 7v8c0 6-5 10-11 12C9 25 4 21 4 15V7Z"/><path d="M15 3v24"/></svg>
+          <h3>Security and isolation</h3>
+          <p>Each licensed domain operates independently, allowing clear separation between different users and projects.</p>
+        </div>
+        <div class="reason">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="4" width="20" height="22"/><path d="m10 15 4 4 7-8"/></svg>
+          <h3>Platform compliance</h3>
+          <p>The software is designed to run only inside environments that meet its technical and security standards. It cannot be activated outside of these conditions.</p>
+        </div>
+      </div>
+      <p class="callout">Without an approved licensed domain, the App Generator System cannot be installed or operated.</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">How access works</span>
+        <h2>Partnership Process</h2>
+        <p>Access to a licensed domain follows a structured verification process:</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Application</h3><p>Complete the Brazil Partner form with your information and a brief description of how you intend to use the system.</p></li>
+        <li><span class="n">2</span><h3>Review</h3><p>Each application is reviewed to confirm that it aligns with the technical and operational requirements of the platform.</p></li>
+        <li><span class="n">3</span><h3>Domain Provision</h3><p>Approved applicants receive a licensed domain configured for use with the App Generator System.</p></li>
+        <li><span class="n">4</span><h3>Activation</h3><p>Partners activate the system using the provided domain and the technical instructions supplied upon approval.</p></li>
+      </ol>
+      <div class="timing">
+        <strong>48 to 72 hours</strong>
+        <p>Applications are processed in the order they are received. Most reviews are completed within 48 to 72 hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="receive">
+    <div class="wrap split">
+      <div>
+        <span class="label">After approval</span>
+        <h2>What Approved Partners Receive</h2>
+        <p class="intro">Upon approval, partners receive:</p>
+      </div>
+      <div>
+        <ul class="items">
+          <li><svg><use href="#check"/></svg>A licensed domain specifically configured for the App Generator System</li>
+          <li><svg><use href="#check"/></svg>Activation instructions and technical guidelines</li>
+          <li><svg><use href="#check"/></svg>The ability to operate the system within the licensed environment</li>
+        </ul>
+        <p class="fine">The licensed domain is provided solely for the operation of the App Generator System and must be used in accordance with the platform’s requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="apply" id="apply">
+    <div class="wrap split">
+      <div>
+        <span class="label">Brazil only</span>
+        <h2>Brazil Partner Application</h2>
+        <p class="intro">This application form is currently available exclusively for partners located in Brazil.</p>
+        <p class="notice">All applications are reviewed individually. You will be contacted through the WhatsApp number provided once the review is complete.</p>
+      </div>
+      <form id="form">
+        <h3>Brazil Partner Application</h3>
+        <div class="fields">
+          <div class="full"><label for="name">Full Name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div><label for="whatsapp">WhatsApp Number</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+55 (11) 90000-0000" required></div>
+          <div><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+          <div class="full"><label for="use">Briefly describe how you intend to use the App Generator System</label><textarea id="use" name="use" required></textarea></div>
+        </div>
+        <button class="btn" type="submit">Submit Application</button>
+        <p class="sent" id="sent" role="status">This is a preview. Your information was not sent or saved.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap split">
+      <div>
+        <span class="label">Support</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="qa">
+        <article><h3>How long does the review process take?</h3><p>Most applications are reviewed within 48 to 72 hours. You will be notified through the contact information you provided.</p></article>
+        <article><h3>What is included after approval?</h3><p>Approved partners receive a licensed domain and the necessary instructions to activate the App Generator System.</p></article>
+        <article><h3>Is the licensed domain mandatory?</h3><p>Yes. The system is designed to operate only on approved licensed domains. It cannot be activated without one.</p></article>
+        <article><h3>Can the licensed domain be used for other purposes?</h3><p>The domain is provided specifically for the operation of the App Generator System and must follow the technical conditions defined by the platform.</p></article>
+        <article><h3>Is this form available for applicants outside Brazil?</h3><p>This application process is currently limited to Brazil partners.</p></article>
+        <article><h3>What happens if my application is not approved?</h3><p>You will be informed of the outcome. Unapproved applications do not receive a licensed domain.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg><use href="#mark"/></svg><span>App Generator System</span></div>
+    <p>The App Generator System and its licensed domains are provided under specific technical conditions. All partnership applications are subject to review and approval. Access is not guaranteed.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('sent').classList.add('on');
+});
+</script>
+</body>
+</html>
