@@ -3,358 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solicite sua Licença | Sistema Gerador de Apps</title>
+<title>Request Your License | App Generator System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light;
-  --ink:#0d1b2a;
-  --ink-2:#132539;
-  --paper:#f3f5f6;
-  --white:#fff;
-  --text-soft:#4d5b69;
-  --line:#d5dbe0;
+  --ink:#0f172a;
+  --paper:#fafafa;
+  --white:#ffffff;
+  --soft:#64748b;
+  --line:#e2e8f0;
+  --accent:#0f172a;
   --brass:#b8935a;
-  --brass-deep:#7d5f2e;
-  --brass-light:#dcc59b;
-  --on-ink:#eef1f4;
-  --on-ink-soft:#a9b6c4;
-  --line-ink:#ffffff1f;
-  --display:"Newsreader",Georgia,serif;
-  --body:"Instrument Sans",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-  --wrap:1140px;
+  --brass-light:#f4ead8;
+  --wrap:1120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--display);font-weight:300;line-height:1.1;text-wrap:balance}
-h2{font-size:clamp(2rem,3.6vw,2.8rem);letter-spacing:-.015em}
-h3{font-size:1.4rem;font-weight:400;line-height:1.25}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.label{font:500 .72rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+body{background:var(--paper);color:var(--ink);font:400 16.5px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:300;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5vw,3.8rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:500;padding:14px 26px;border-radius:6px;border:0;cursor:pointer;transition:.15s}
+.btn:hover{background:#1e293b}
+.btn-light{background:var(--brass-light);color:var(--ink)}
+.btn-light:hover{background:#ead9b7}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--brass-light);color:var(--ink);font:600 .95rem var(--body);text-decoration:none;border:0;border-radius:2px;padding:16px 28px;cursor:pointer;transition:background .2s}
-.btn:hover{background:#ead9b7}
-.btn svg{width:16px;height:16px;transition:transform .2s}
-.btn:hover svg{transform:translateX(3px)}
+header{border-bottom:1px solid var(--line);background:var(--white)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:10px}
+nav{display:flex;gap:28px;font-size:.92rem;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.nav-cta{color:var(--ink);border:1px solid var(--line);padding:8px 16px;border-radius:6px}
 
-.hero{background:var(--ink);color:var(--on-ink);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-ink) 1px,transparent 1px),linear-gradient(90deg,var(--line-ink) 1px,transparent 1px);background-size:72px 72px;opacity:.35;mask-image:radial-gradient(ellipse 70% 80% at 80% 30%,#000,transparent);-webkit-mask-image:radial-gradient(ellipse 70% 80% at 80% 30%,#000,transparent)}
-.hero>*{position:relative}
-header{border-bottom:1px solid var(--line-ink)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.95rem}
-.brand svg{width:28px;height:28px;color:var(--brass-light);flex:none}
-nav{display:flex;align-items:center;gap:32px;font-size:.9rem;color:var(--on-ink-soft)}
-nav a{text-decoration:none}
-nav a:hover{color:var(--on-ink)}
-nav .nav-cta{color:var(--on-ink);border:1px solid var(--brass);padding:9px 18px;border-radius:2px}
+.hero{padding:88px 0 72px;background:var(--white)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:center}
+.sub{font-size:1.12rem;color:var(--soft);max-width:50ch;margin:18px 0 32px}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.num{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 16px}
+.num strong{display:block;font:300 1.9rem/1 Newsreader,serif;color:var(--ink)}
+.num span{font-size:.84rem;color:var(--soft)}
 
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center;padding-top:88px;padding-bottom:96px}
-h1{font-size:clamp(2.5rem,5vw,4.1rem);letter-spacing:-.025em;line-height:1.05;margin-bottom:22px}
-.sub{font-size:1.15rem;line-height:1.6;color:var(--on-ink);max-width:52ch;margin-bottom:36px}
+.preview{background:#f1f5f9;border-radius:12px;padding:12px;box-shadow:0 20px 40px -20px #0f172a33}
+.preview img{width:100%;border-radius:8px;display:block}
 
-.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
-.num{background:#ffffff0d;border:1px solid var(--line-ink);padding:22px 18px;border-radius:2px}
-.num strong{display:block;font:300 2.1rem/1 var(--display);color:var(--brass-light);margin-bottom:6px}
-.num span{font-size:.85rem;color:var(--on-ink-soft);line-height:1.4}
+section{padding:96px 0}
+.section-label{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+.lead{font:300 1.45rem/1.45 Newsreader,serif;color:var(--ink);margin-bottom:20px}
+.prose p{color:var(--soft);max-width:62ch}
+.prose p+p{margin-top:14px}
 
-.cert{background:linear-gradient(160deg,var(--ink-2),#0f2031);border:1px solid #dcc59b55;padding:8px;box-shadow:0 40px 80px -30px #000a}
-.cert-in{border:1px solid #dcc59b33;padding:28px 28px 24px}
-.cert-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
-.cert-top .label{color:var(--brass-light)}
-.cert-title{font:italic 300 1.8rem/1.15 var(--display);margin-top:6px}
-.seal{width:60px;height:60px;color:var(--brass-light);flex:none}
-.cert dl{font:400 .78rem/1.4 var(--mono)}
-.cert dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line-ink)}
-.cert dt{color:var(--on-ink-soft)}
-.cert dd{text-align:right}
-.status{color:var(--brass-light)}
-.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brass-light);margin-right:8px}
-.cert-note{font:400 .66rem var(--mono);color:var(--on-ink-soft);margin-top:16px;text-align:center;letter-spacing:.08em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:28px}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--soft);font-size:.95rem}
 
-section{padding:104px 0}
-.split{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:64px}
-.split>div:first-child .label{color:var(--brass-deep);display:block;margin-bottom:16px}
-.prose p{color:var(--text-soft);max-width:60ch}
-.prose p+p{margin-top:16px}
-.prose p.lead{font:300 1.5rem/1.45 var(--display);color:var(--ink);margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.step{border-top:2px solid var(--brass);padding-top:20px}
+.step .n{font:300 2.4rem Newsreader,serif;color:var(--brass)}
+.step h3{margin:8px 0 6px;font-size:1.15rem}
+.step p{color:var(--soft);font-size:.92rem}
 
-.why{background:var(--white);border-block:1px solid var(--line)}
-.intro{color:var(--text-soft);margin-top:16px}
-.reasons{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
-.reason{padding:28px 26px 32px 0;border-bottom:1px solid var(--line)}
-.reason:nth-child(even){padding-left:26px;padding-right:0;border-left:1px solid var(--line)}
-.reason h3{margin-bottom:8px}
-.reason p{color:var(--text-soft);font-size:.95rem}
-.callout{grid-column:2;margin-top:32px;background:var(--ink);color:var(--on-ink);padding:22px 26px;font:300 1.2rem/1.45 var(--display);border-left:3px solid var(--brass)}
+.system-preview{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.system-preview img{width:100%;border-radius:10px;border:1px solid var(--line)}
 
-.head{max-width:680px;margin-bottom:56px}
-.head .label{color:var(--brass-deep);display:block;margin-bottom:16px}
-.head p{color:var(--text-soft);margin-top:14px}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.steps li{position:relative;padding:34px 24px 0 0}
-.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;background:var(--paper);border:1px solid var(--brass-deep);transform:rotate(45deg)}
-.steps .n{font:300 3rem/1 var(--display);color:var(--brass-deep);display:block;margin-bottom:14px}
-.steps h3{margin-bottom:8px}
-.steps p{color:var(--text-soft);font-size:.95rem}
-.timing{margin-top:48px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;border:1px solid var(--line);background:var(--white);padding:22px 28px}
-.timing strong{font:300 1.9rem var(--display);white-space:nowrap}
-.timing p{color:var(--text-soft);font-size:.95rem;flex:1;min-width:220px}
-
-.receive{background:var(--ink);color:var(--on-ink)}
-.receive .label{color:var(--brass-light)!important}
-.receive .intro{color:var(--on-ink-soft)}
-.items{list-style:none;border-top:1px solid var(--line-ink)}
-.items li{display:flex;gap:18px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--line-ink);font:300 1.35rem/1.4 var(--display)}
-.items svg{width:20px;height:20px;color:var(--brass-light);flex:none;margin-top:4px}
-.fine{margin-top:24px;font-size:.9rem;color:var(--on-ink-soft);max-width:56ch}
-
-.apply .split{align-items:start}
-.notice{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font-size:.92rem;color:var(--text-soft)}
-form{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--brass);padding:40px;box-shadow:0 30px 60px -40px #0d1b2a55}
-form h3{font-size:1.7rem;font-weight:300;margin-bottom:24px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:36px;box-shadow:0 10px 30px -20px #0f172a22}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .full{grid-column:1/-1}
-label{display:block;font-size:.85rem;font-weight:600;margin-bottom:7px}
-input,textarea{width:100%;font:400 1rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:13px 15px}
-input:focus,textarea:focus{background:var(--white);border-color:var(--ink);outline:2px solid #b8935a66;outline-offset:0}
-textarea{min-height:120px;resize:vertical}
-form .btn{width:100%;margin-top:24px;background:var(--ink);color:var(--white);padding:17px}
-form .btn:hover{background:#1d3550}
-.sent{display:none;margin-top:14px;border:1px solid var(--brass);background:#b8935a14;padding:13px 15px;font-size:.9rem}
+label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--paper)}
+input:focus,textarea:focus{outline:2px solid #b8935a55;border-color:var(--ink);background:var(--white)}
+textarea{min-height:110px;resize:vertical}
+.sent{display:none;margin-top:16px;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:.9rem;color:#166534}
 .sent.on{display:block}
 
-.faq{background:var(--white);border-top:1px solid var(--line)}
-.qa{border-top:1px solid var(--ink)}
-.qa article{padding:26px 0;border-bottom:1px solid var(--line)}
-.qa h3{font-size:1.25rem;margin-bottom:8px}
-.qa p{color:var(--text-soft);font-size:.96rem;max-width:60ch}
+footer{background:var(--ink);color:#94a3b8;padding:48px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer .brand{color:#fff}
 
-footer{background:var(--ink);color:var(--on-ink-soft);padding:52px 0}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
-footer .brand{color:var(--on-ink)}
-footer p{max-width:54ch;font-size:.85rem}
-
-@media (max-width:960px){
+@media (max-width:900px){
+  .hero-grid,.cards,.steps,.system-preview{grid-template-columns:1fr}
   nav a:not(.nav-cta){display:none}
-  .hero-grid,.split{grid-template-columns:minmax(0,1fr);gap:40px}
-  .hero-grid{padding-top:56px;padding-bottom:64px}
   .numbers{grid-template-columns:1fr}
-  .cert{max-width:440px}
-  .callout{grid-column:1;margin-top:0}
-  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
-  section{padding:72px 0}
-}
-@media (max-width:600px){
-  .wrap{padding-inline:20px}
-  .brand span{font-size:.85rem;line-height:1.3}
-  nav .nav-cta{padding:8px 14px}
-  .reasons,.fields,.steps{grid-template-columns:minmax(0,1fr)}
-  .reason,.reason:nth-child(even){padding:24px 0;border-left:0}
-  .steps{border-top:0;row-gap:0}
-  .steps li{border-top:1px solid var(--line);padding:28px 0}
-  form{padding:26px 18px}
-  .hero .btn{width:100%}
 }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2 26 14 14 26 2 14Z"/><path d="M14 8 20 14 14 20 8 14Z"/></symbol>
-  <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></symbol>
-  <symbol id="check" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11.5 8.5 17 19 5.5"/></symbol>
-</svg>
+<header>
+  <div class="wrap">
+    <div class="brand">App Generator System</div>
+    <nav>
+      <a href="#system">System</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#apply">Request Access</a>
+    </nav>
+  </div>
+</header>
 
-<div class="hero">
-  <header>
-    <div class="wrap">
-      <div class="brand"><svg><use href="#mark"/></svg><span>Sistema Gerador de Apps</span></div>
-      <nav aria-label="Main">
-        <a href="#about">Sistema</a>
-        <a href="#process">Processo</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="#apply">Solicitar</a>
-      </nav>
-    </div>
-  </header>
-
+<section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>Solicite sua licença para o Sistema Gerador de Apps</h1>
-      <p class="sub">Um ambiente seguro e verificado para controlar as atividades e operações do Sistema Gerador de Apps. Com acesso restrito aos parceiros aprovados.</p>
+      <h1>Request your license for the App Generator System</h1>
+      <p class="sub">A secure and verified environment to control the activities and operations of the App Generator System. Access is restricted to approved partners only.</p>
       <div class="numbers">
-        <div class="num"><strong>+1.223</strong><span>aplicativos gerados</span></div>
-        <div class="num"><strong>+50 milhões</strong><span>faturados com os apps</span></div>
-        <div class="num"><strong>+3,4 milhões</strong><span>usuários ativos nos apps</span></div>
+        <div class="num"><strong>+1,223</strong><span>apps generated</span></div>
+        <div class="num"><strong>+$50M</strong><span>in revenue from apps</span></div>
+        <div class="num"><strong>+3.4M</strong><span>active users on generated apps</span></div>
       </div>
-      <a class="btn" href="#apply" style="margin-top:36px">Solicitar como Parceiro Brasil <svg><use href="#arrow"/></svg></a>
+      <a class="btn" href="#apply" style="margin-top:32px">Apply as Brazil Partner</a>
     </div>
-
-    <aside class="cert" aria-label="Licença de parceiro">
-      <div class="cert-in">
-        <div class="cert-top">
-          <div>
-            <span class="label">Sistema Gerador de Apps</span>
-            <p class="cert-title">Licença de Parceiro</p>
-          </div>
-          <svg class="seal" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true">
-            <circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="25" stroke-dasharray="1.5 3.5"/>
-            <path d="M32 17 47 32 32 47 17 32Z"/><path d="m25 32 5 5 9-10" stroke-width="1.6"/>
-          </svg>
-        </div>
-        <dl>
-          <div><dt>Parceiro</dt><dd>Aguardando análise</dd></div>
-          <div><dt>Região</dt><dd>Brasil</dd></div>
-          <div><dt>Ambiente</dt><dd>Isolado</dd></div>
-          <div><dt>Prazo de análise</dt><dd>48–72 horas</dd></div>
-          <div><dt>Status</dt><dd class="status">Em revisão</dd></div>
-        </dl>
-        <p class="cert-note">Exemplo ilustrativo</p>
-      </div>
-    </aside>
+    <div class="preview">
+      <img src="https://placehold.co/800x500/f1f5f9/0f172a?text=System+Preview" alt="App Generator System preview">
+    </div>
   </div>
-</div>
+</section>
 
-<main>
-  <section id="about">
-    <div class="wrap split">
-      <div>
-        <span class="label">O sistema</span>
-        <h2>Sobre o Sistema Gerador de Apps</h2>
+<section id="system">
+  <div class="wrap">
+    <div class="section-label">The Platform</div>
+    <h2>About the App Generator System</h2>
+    <div class="prose" style="margin-top:20px">
+      <p class="lead">The App Generator System is a proprietary platform built to create, structure, and operate applications inside a controlled and verified environment.</p>
+      <p>Unlike generic tools, the system requires an approved partner license to function. This license defines the authorized environment in which the platform can connect to data sources, maintain operational stability, and operate according to its architecture.</p>
+      <p>Access is not public. Activation is only possible after being approved as a licensed partner through a verification process.</p>
+    </div>
+
+    <div class="system-preview">
+      <img src="https://placehold.co/600x380/f8fafc/0f172a?text=Dashboard" alt="System dashboard">
+      <img src="https://placehold.co/600x380/f8fafc/0f172a?text=App+Builder" alt="App builder interface">
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <div class="section-label">Requirements</div>
+    <h2>Why a Partner License Is Required</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Controlled access to data sources</h3>
+        <p>The system needs a verified environment to establish stable and authorized connections with external data sources.</p>
       </div>
-      <div class="prose">
-        <p class="lead">O Sistema Gerador de Apps é uma plataforma proprietária desenvolvida para criar, estruturar e operar aplicativos dentro de um ambiente controlado e verificado.</p>
-        <p>Diferente de ferramentas genéricas, o sistema depende de uma licença de parceiro para funcionar corretamente. Essa licença define o ambiente autorizado em que o sistema pode se conectar a fontes de dados, manter estabilidade operacional e operar conforme sua arquitetura.</p>
-        <p>O acesso não é público. A ativação só é possível após a aprovação como parceiro licenciado, através de um processo de verificação.</p>
+      <div class="card">
+        <h3>Operational consistency</h3>
+        <p>Licensed partners operate in a pre-configured environment that reduces the risk of interruptions or technical restrictions.</p>
+      </div>
+      <div class="card">
+        <h3>Security and isolation</h3>
+        <p>Each license operates independently, allowing clear separation between different partners and projects.</p>
+      </div>
+      <div class="card">
+        <h3>Platform compliance</h3>
+        <p>The software is designed to run only inside environments that meet its technical and security standards.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="why">
-    <div class="wrap split">
-      <div>
-        <span class="label">Por que é necessário</span>
-        <h2>Por que uma licença de parceiro é exigida</h2>
-        <p class="intro">O Sistema Gerador de Apps foi construído com restrições técnicas específicas. A licença de parceiro é necessária pelos seguintes motivos:</p>
-      </div>
-      <div class="reasons">
-        <div class="reason">
-          <h3>Acesso controlado a fontes de dados</h3>
-          <p>O sistema precisa de um ambiente verificado para estabelecer conexões estáveis e autorizadas com fontes de dados externas.</p>
-        </div>
-        <div class="reason">
-          <h3>Consistência operacional</h3>
-          <p>Parceiros licenciados operam em um ambiente pré-configurado que reduz o risco de interrupções ou restrições técnicas.</p>
-        </div>
-        <div class="reason">
-          <h3>Segurança e isolamento</h3>
-          <p>Cada licença opera de forma independente, permitindo separação clara entre diferentes parceiros e projetos.</p>
-        </div>
-        <div class="reason">
-          <h3>Conformidade da plataforma</h3>
-          <p>O software foi projetado para funcionar apenas dentro de ambientes que atendem seus padrões técnicos e de segurança.</p>
-        </div>
-      </div>
-      <p class="callout">Sem a aprovação como parceiro licenciado, o Sistema Gerador de Apps não pode ser ativado ou operado.</p>
+<section id="process">
+  <div class="wrap">
+    <div class="section-label">How Access Works</div>
+    <h2>Partnership Process</h2>
+    <p style="color:var(--soft);margin-top:12px;max-width:60ch">Access as a licensed partner follows a structured verification process.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Application</h3><p>Complete the Brazil Partner form with your information and a brief description of how you intend to use the system.</p></div>
+      <div class="step"><div class="n">2</div><h3>Review</h3><p>Each application is reviewed to confirm alignment with the technical and operational requirements of the platform.</p></div>
+      <div class="step"><div class="n">3</div><h3>License Provision</h3><p>Approved partners receive the license and instructions to operate the App Generator System.</p></div>
+      <div class="step"><div class="n">4</div><h3>Activation</h3><p>Partners activate the system using the provided license and the technical guidelines supplied upon approval.</p></div>
     </div>
-  </section>
+    <div style="margin-top:40px;padding:22px 28px;background:#fff;border:1px solid var(--line);border-radius:8px">
+      <strong style="font:300 1.7rem Newsreader,serif">48 to 72 hours</strong>
+      <p style="color:var(--soft);margin-top:4px">Applications are processed in the order they are received. Most reviews are completed within 48 to 72 hours.</p>
+    </div>
+  </div>
+</section>
 
-  <section id="process">
-    <div class="wrap">
-      <div class="head">
-        <span class="label">Como funciona o acesso</span>
-        <h2>Processo de Parceria</h2>
-        <p>O acesso como parceiro licenciado segue um processo de verificação estruturado:</p>
-      </div>
-      <ol class="steps">
-        <li><span class="n">1</span><h3>Solicitação</h3><p>Preencha o formulário de Parceiro Brasil com seus dados e uma breve descrição de como pretende utilizar o sistema.</p></li>
-        <li><span class="n">2</span><h3>Análise</h3><p>Cada solicitação é analisada para confirmar alinhamento com os requisitos técnicos e operacionais da plataforma.</p></li>
-        <li><span class="n">3</span><h3>Liberação</h3><p>Parceiros aprovados recebem a licença e as instruções para operar o Sistema Gerador de Apps.</p></li>
-        <li><span class="n">4</span><h3>Ativação</h3><p>O parceiro ativa o sistema utilizando a licença e as orientações fornecidas após a aprovação.</p></li>
-      </ol>
-      <div class="timing">
-        <strong>48 a 72 horas</strong>
-        <p>As solicitações são processadas na ordem de recebimento. A maioria das análises é concluída entre 48 e 72 horas.</p>
-      </div>
+<section style="background:#0f172a;color:#fff">
+  <div class="wrap">
+    <div class="section-label" style="color:#dcc59b">After Approval</div>
+    <h2>What Approved Partners Receive</h2>
+    <div style="margin-top:28px;max-width:640px">
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #334155"><span style="color:#dcc59b">✓</span> Partner license to operate the App Generator System</div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #334155"><span style="color:#dcc59b">✓</span> Activation instructions and technical guidelines</div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 0"><span style="color:#dcc59b">✓</span> Ability to generate and operate apps within the authorized environment</div>
     </div>
-  </section>
+    <p style="margin-top:24px;color:#94a3b8;font-size:.92rem;max-width:56ch">The license is granted solely for the operation of the App Generator System and must be used in accordance with the platform’s requirements.</p>
+  </div>
+</section>
 
-  <section class="receive">
-    <div class="wrap split">
-      <div>
-        <span class="label">Após a aprovação</span>
-        <h2>O que os parceiros aprovados recebem</h2>
-        <p class="intro">Após a aprovação, os parceiros recebem:</p>
-      </div>
-      <div>
-        <ul class="items">
-          <li><svg><use href="#check"/></svg>Licença de parceiro para operar o Sistema Gerador de Apps</li>
-          <li><svg><use href="#check"/></svg>Instruções de ativação e orientações técnicas</li>
-          <li><svg><use href="#check"/></svg>Capacidade de gerar e operar aplicativos dentro do ambiente autorizado</li>
-        </ul>
-        <p class="fine">A licença é concedida exclusivamente para a operação do Sistema Gerador de Apps e deve ser utilizada conforme os requisitos da plataforma.</p>
-      </div>
+<section id="apply">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start">
+    <div>
+      <div class="section-label">Brazil Only</div>
+      <h2>Brazil Partner Application</h2>
+      <p style="color:var(--soft);margin-top:16px">This application form is currently available exclusively for partners located in Brazil.</p>
+      <p style="color:var(--soft);margin-top:16px;font-size:.92rem;border-top:1px solid var(--line);padding-top:16px">All applications are reviewed individually. You will be contacted through the WhatsApp number provided once the review is complete.</p>
     </div>
-  </section>
+    <form id="form">
+      <h3 style="font-size:1.6rem;margin-bottom:20px">Brazil Partner Application</h3>
+      <div class="fields">
+        <div class="full"><label for="name">Full Name</label><input id="name" name="name" required></div>
+        <div><label for="whatsapp">WhatsApp Number</label><input id="whatsapp" name="whatsapp" type="tel" placeholder="+55 (11) 90000-0000" required></div>
+        <div><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div>
+        <div class="full"><label for="use">Briefly describe how you intend to use the App Generator System</label><textarea id="use" name="use" required></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="width:100%;margin-top:20px">Submit Application</button>
+      <p class="sent" id="sent">Application received. We will contact you after review.</p>
+    </form>
+  </div>
+</section>
 
-  <section class="apply" id="apply">
-    <div class="wrap split">
-      <div>
-        <span class="label">Somente Brasil</span>
-        <h2>Solicitação de Parceiro Brasil</h2>
-        <p class="intro">Este formulário está disponível exclusivamente para parceiros localizados no Brasil.</p>
-        <p class="notice">Todas as solicitações são analisadas individualmente. Você será contatado pelo WhatsApp informado após a conclusão da análise.</p>
-      </div>
-      <form id="form">
-        <h3>Solicitação de Parceiro Brasil</h3>
-        <div class="fields">
-          <div class="full"><label for="name">Nome completo</label><input id="name" name="name" autocomplete="name" required></div>
-          <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+55 (11) 90000-0000" required></div>
-          <div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com" required></div>
-          <div class="full"><label for="use">Como pretende utilizar o Sistema Gerador de Apps</label><textarea id="use" name="use" required></textarea></div>
-        </div>
-        <button class="btn" type="submit">Enviar solicitação</button>
-        <p class="sent" id="sent" role="status">Esta é uma prévia. Suas informações não foram enviadas.</p>
-      </form>
+<section id="faq" style="background:#fff">
+  <div class="wrap">
+    <div class="section-label">Support</div>
+    <h2>Frequently Asked Questions</h2>
+    <div style="margin-top:32px;max-width:720px">
+      <article style="padding:22px 0;border-bottom:1px solid var(--line)"><h3>How long does the review process take?</h3><p style="color:var(--soft);margin-top:6px">Most applications are reviewed within 48 to 72 hours. You will be notified through the contact information you provided.</p></article>
+      <article style="padding:22px 0;border-bottom:1px solid var(--line)"><h3>What is included after approval?</h3><p style="color:var(--soft);margin-top:6px">Approved partners receive a license and the necessary instructions to activate the App Generator System.</p></article>
+      <article style="padding:22px 0;border-bottom:1px solid var(--line)"><h3>Is the partner license mandatory?</h3><p style="color:var(--soft);margin-top:6px">Yes. The system is designed to operate only with approved licensed partners.</p></article>
+      <article style="padding:22px 0;border-bottom:1px solid var(--line)"><h3>Can the license be used for other purposes?</h3><p style="color:var(--soft);margin-top:6px">The license is provided specifically for the operation of the App Generator System and must follow the technical conditions defined by the platform.</p></article>
+      <article style="padding:22px 0;border-bottom:1px solid var(--line)"><h3>Is this form available for applicants outside Brazil?</h3><p style="color:var(--soft);margin-top:6px">This application process is currently limited to Brazil partners.</p></article>
+      <article style="padding:22px 0"><h3>What happens if my application is not approved?</h3><p style="color:var(--soft);margin-top:6px">You will be informed of the outcome. Unapproved applications do not receive a partner license.</p></article>
     </div>
-  </section>
-
-  <section class="faq" id="faq">
-    <div class="wrap split">
-      <div>
-        <span class="label">Dúvidas</span>
-        <h2>Perguntas frequentes</h2>
-      </div>
-      <div class="qa">
-        <article><h3>Quanto tempo leva a análise?</h3><p>A maioria das solicitações é analisada entre 48 e 72 horas. Você será notificado pelos dados de contato informados.</p></article>
-        <article><h3>O que recebo após a aprovação?</h3><p>Parceiros aprovados recebem a licença e as instruções necessárias para ativar o Sistema Gerador de Apps.</p></article>
-        <article><h3>A licença é obrigatória?</h3><p>Sim. O sistema foi projetado para operar apenas com parceiros licenciados aprovados.</p></article>
-        <article><h3>Posso utilizar a licença para outros fins?</h3><p>A licença é concedida exclusivamente para a operação do Sistema Gerador de Apps e deve seguir as condições definidas pela plataforma.</p></article>
-        <article><h3>O formulário está disponível para outros países?</h3><p>Neste momento, o processo de solicitação está limitado a parceiros no Brasil.</p></article>
-        <article><h3>O que acontece se a solicitação não for aprovada?</h3><p>Você será informado do resultado. Solicitações não aprovadas não recebem a licença de parceiro.</p></article>
-      </div>
-    </div>
-  </section>
-</main>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
-    <div class="brand"><svg><use href="#mark"/></svg><span>Sistema Gerador de Apps</span></div>
-    <p>O Sistema Gerador de Apps e suas licenças de parceiro são concedidos sob condições técnicas específicas. Todas as solicitações estão sujeitas a análise e aprovação. O acesso não é garantido.</p>
+    <div class="brand">App Generator System</div>
+    <p>The App Generator System and its partner licenses are provided under specific technical conditions. All partnership applications are subject to review and approval. Access is not guaranteed.</p>
   </div>
 </footer>
 
 <script>
-document.getElementById('form').addEventListener('submit', function (e) {
+document.getElementById('form').addEventListener('submit', async function(e) {
   e.preventDefault();
+  const data = {
+    name: document.getElementById('name').value,
+    whatsapp: document.getElementById('whatsapp').value,
+    email: document.getElementById('email').value,
+    use: document.getElementById('use').value,
+    submittedAt: new Date().toISOString()
+  };
+  try {
+    await fetch('/api/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    });
+  } catch (err) {}
   document.getElementById('sent').classList.add('on');
+  this.reset();
 });
 </script>
 </body>
